@@ -15,8 +15,8 @@ const serial = async (
     let poolBancoDados = mysql.createPool(
         {
             host: 'localhost',
-            user: 'root',
-            password: 'Senha123',
+            user: 'user_insert',
+            password: 'Urubu100!',
             database: 'rendertrace',
             port: 3306
         }
@@ -56,23 +56,23 @@ const serial = async (
         if (HABILITAR_OPERACAO_INSERIR) {
             // este insert irá inserir os dados na tabela "medida"
             await poolBancoDados.execute(
-                'INSERT INTO leitura (distancia, fk_sensor, alerta) VALUES (?, ?, ?)',
-                [sensorDistancia1, 1, 0]
+                'INSERT INTO leitura (distancia, fk_sensor) VALUES (?, ?)',
+                [sensorDistancia1, 1]
             );
             console.log("valores inseridos no banco: ", sensorDistancia1 + ", " + 1 + ", " + 0);
             await poolBancoDados.execute(
-                'INSERT INTO leitura (distancia, fk_sensor, alerta) VALUES (?, ?, ?)',
-                [sensorDistancia2, 2, 0]
+                'INSERT INTO leitura (distancia, fk_sensor) VALUES (?, ?)',
+                [sensorDistancia2, 2,]
             );
             console.log("valores inseridos no banco: ", sensorDistancia2 + ", " + 2 + ", " + 0);
             await poolBancoDados.execute(
-                'INSERT INTO leitura (distancia, fk_sensor, alerta) VALUES (?, ?, ?)',
-                [sensorDistancia3, 3, 0]
+                'INSERT INTO leitura (distancia, fk_sensor) VALUES (?, ?)',
+                [sensorDistancia3, 3]
             );
             console.log("valores inseridos no banco: ", sensorDistancia3 + ", " + 3 + ", " + 0);
             await poolBancoDados.execute(
-                'INSERT INTO leitura (distancia, fk_sensor, alerta) VALUES (?, ?, ?)',
-                [sensorDistancia4, 4, 0]
+                'INSERT INTO leitura (distancia, fk_sensor) VALUES (?, ?)',
+                [sensorDistancia4, 4]
             );
             console.log("valores inseridos no banco: ", sensorDistancia4 + ", " + 4 + ", " + 0);
         }
