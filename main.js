@@ -14,11 +14,11 @@ const serial = async (
     // conexão com o banco de dados MySQL
     let poolBancoDados = mysql.createPool(
         {
-            host: 'localhost',
+            host: '10.18.33.211',
             user: 'user_insert',
             password: 'Urubu100!',
             database: 'rendertrace',
-            port: 3306
+            port: 3307
         }
     ).promise();
     // lista as portas seriais disponíveis e procura pelo Arduino
@@ -42,11 +42,17 @@ const serial = async (
     arduino.pipe(new serialport.ReadlineParser({ delimiter: '\r\n' })).on('data', async (data) => {
         console.log(data);
         const valores = data.split(';');
-        const sensorDistancia = parseInt(valores[0]);
+        let sensorDistancia = parseInt(valores[0]);
+
+        if (sensorDistancia >= 600) {
+            sensorDistancia = 600
+        }
+
         const sensorDistancia1 = sensorDistancia;
-        const sensorDistancia2 = sensorDistancia + 100;
-        const sensorDistancia3 = sensorDistancia + 200;
-        const sensorDistancia4 = sensorDistancia + 300;
+        const sensorDistancia2 = Math.round(Math.random() * 599 + 1)
+        const sensorDistancia3 = Math.round(Math.random() * 599 + 1)
+        const sensorDistancia4 = Math.round(Math.random() * 599 + 1)
+
         // armazena os valores dos sensores nos arrays correspondentes
         sensoresDistancia.sensorDistancia1.push(sensorDistancia1);
         sensoresDistancia.sensorDistancia2.push(sensorDistancia2);
