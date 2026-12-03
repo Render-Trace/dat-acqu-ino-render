@@ -49,9 +49,9 @@ const serial = async (
         }
 
         const sensorDistancia1 = sensorDistancia;
-        const sensorDistancia2 = Math.round(Math.random() * 599 + 1)
-        const sensorDistancia3 = Math.round(Math.random() * 599 + 1)
-        const sensorDistancia4 = Math.round(Math.random() * 599 + 1)
+        const sensorDistancia2 = Math.round(Math.random() * 100 + 500) // 0% a 20%
+        const sensorDistancia3 = Math.round(Math.random() * 300 + 300) // 50% a 0%
+        const sensorDistancia4 = Math.round(Math.random() * 120 + 60) // 70 % a 90%
 
         // armazena os valores dos sensores nos arrays correspondentes
         sensoresDistancia.sensorDistancia1.push(sensorDistancia1);
